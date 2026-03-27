@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧩 Habilidades Organizacionales</title>
+    <meta property="og:title" content="Habilidades Organizacionales">
+    <meta property="og:description" content="Quiz de entrada: Habilidades sociales, técnicas y digitales en el contexto laboral">
+    <meta property="og:type" content="sitio-web">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* CONFETTI */
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            border-radius: 2px;
+            animation: confetti-fall linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--card);
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0,0,0,0.08);
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 36px 32px 28px;
+            color: white;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.88;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 28px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question-pill {
+            background: #eef2ff;
+            padding: 7px 16px;
+            border-radius: 20px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        .score-pill {
+            background: #ecfdf5;
+            padding: 7px 16px;
+            border-radius: 20px;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 0.88rem;
+            border: 1.5px solid var(--success);
+        }
+
+        /* PROGRESS */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.5s ease;
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 32px 32px 40px;
+        }
+
+        /* QUIZ */
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.65;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 20px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #eef2ff;
+            transform: translateX(3px);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: #ecfdf5;
+            border-color: var(--success);
+            animation: pulseGreen 0.4s ease;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .option-btn.incorrect {
+            background: #fef2f2;
+            border-color: var(--error);
+            animation: shake 0.4s ease;
+        }
+
+        .option-btn.incorrect .option-letter {
+            background: var(--error);
+            border-color: var(--error);
+            color: white;
+        }
+
+        .option-btn.reveal-correct {
+            background: #f0fdf4;
+            border-color: var(--success);
+            opacity: 0.85;
+        }
+
+        /* FEEDBACK */
+        .feedback-box {
+            display: none;
+            padding: 18px 20px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            margin-top: 16px;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .feedback-box.correct {
+            background: #ecfdf5;
+            border-left: 4px solid var(--success);
+            color: #065f46;
+        }
+
+        .feedback-box.incorrect {
+            background: #fef2f2;
+            border-left: 4px solid var(--error);
+            color: #7f1d1d;
+        }
+
+        /* CORRECT ANSWER DISPLAY */
+        .correct-answer-display {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            font-size: 0.87rem;
+            color: #166534;
+            font-weight: 600;
+        }
+
+        /* NEXT BUTTON */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 22px;
+            transition: opacity 0.2s, transform 0.1s;
+            letter-spacing: 0.2px;
+        }
+
+        .btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .btn.hidden {
+            display: none;
+        }
+
+        /* RESULTS */
+        .results {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-icon {
+            font-size: 4rem;
+            margin-bottom: 12px;
+        }
+
+        .results h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .score-badge {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 16px 0;
+        }
+
+        .result-message {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 440px;
+            margin: 0 auto 24px;
+            line-height: 1.6;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .level-exceptional { background: #fef3c7; color: #92400e; border: 2px solid #f59e0b; }
+        .level-good        { background: #ecfdf5; color: #065f46; border: 2px solid #10b981; }
+        .level-regular     { background: #eff6ff; color: #1e40af; border: 2px solid #3b82f6; }
+        .level-start       { background: #fef2f2; color: #991b1b; border: 2px solid #f87171; }
+
+        .answers-review {
+            text-align: left;
+            margin-top: 28px;
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+        }
+
+        .answers-review h3 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .review-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .review-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .dot-correct   { background: var(--success); color: white; }
+        .dot-incorrect { background: var(--error); color: white; }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes pulseGreen { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 640px) {
+            .header { padding: 28px 20px 22px; }
+            .header h1 { font-size: 1.4rem; }
+            .content { padding: 24px 20px 32px; }
+            .top-bar { padding: 12px 20px; }
+            .score-badge { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="confetti-container"></div>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🧩 Habilidades Organizacionales</h1>
+        <p>Quiz de entrada · Habilidades sociales, técnicas y digitales</p>
+    </div>
+
+    <div class="top-bar">
+        <span class="question-pill" id="question-counter">Pregunta 1 de 5</span>
+        <span class="score-pill" id="score-display">🏆 0</span>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-fill" id="progress-bar" style="width: 0%;"></div>
+    </div>
+
+    <div class="content">
+
+        <div id="quiz-container"></div>
+
+        <div id="results-container" class="results">
+            <div class="results-icon" id="results-icon">🏆</div>
+            <h2>Quiz completado</h2>
+            <div class="score-badge" id="final-score">0/5</div>
+            <p class="result-message" id="result-message"></p>
+            <div class="level-badge" id="level-badge"></div>
+            <div class="answers-review" id="answers-review"></div>
+            <button class="btn" id="retry-btn" onclick="resetQuiz()">🔄 Volver a intentar</button>
+        </div>
+
+        <button class="btn hidden" id="next-btn">Siguiente pregunta →</button>
+
+    </div>
+</div>
+
+<script>
+// ─── PREGUNTAS ────────────────────────────────────────────────────────────────
+const questions = [
+    {
+        id: 1,
+        category: "Situación concreta",
+        text: "Un jefe de área lleva 8 años dominando un software de gestión financiera que la empresa usa en todos sus procesos. La organización anuncia que en 6 meses migrará a una plataforma nueva basada en inteligencia artificial. El jefe argumenta que su experiencia acumulada lo protege y que no necesita capacitarse. ¿Qué concepto clave sobre las habilidades contradice directamente su argumento?",
+        options: [
+            "Que las habilidades técnicas son innatas y no pueden transferirse a nuevas plataformas.",
+            "Que la experiencia laboral reemplaza cualquier necesidad de formación formal.",
+            "Que las habilidades técnicas requieren actualización continua porque la integración tecnológica acorta su vigencia, haciéndolas factor clave de empleabilidad y movilidad interna.",
+            "Que las habilidades sociales son más valiosas que las técnicas en procesos de cambio tecnológico."
+        ],
+        correct: 2,
+        feedbackCorrect: "✓ ¡Correcto! El error del jefe es asumir que el dominio pasado garantiza relevancia futura. Las habilidades técnicas se transforman rápidamente por la integración de IA y la digitalización: lo que hoy diferencia a un profesional puede quedar obsoleto en pocos años. La actualización continua no es opcional — es el mecanismo que sostiene la empleabilidad y abre posibilidades de movilidad interna. Ocho años de experiencia en una herramienta descontinuada no compensan la brecha con la nueva plataforma.",
+        feedbackIncorrect: "✗ La experiencia acumulada tiene valor, pero no protege automáticamente ante cambios tecnológicos. El concepto clave aquí es que las habilidades técnicas requieren actualización continua: la integración de IA y la digitalización aceleran la obsolescencia de herramientas y conocimientos específicos. Una habilidad técnica sólida hoy puede volverse irrelevante en pocos años si no se actualiza, independientemente de los años de práctica con la versión anterior."
+    },
+    {
+        id: 2,
+        category: "Situación concreta",
+        text: "Una empresa de manufactura incorpora a dos nuevos gerentes con perfiles opuestos: Gerente A tiene certificaciones técnicas en gestión de operaciones y logística, pero tiene dificultades para trabajar en equipo y comunicarse con su área. Gerente B domina la comunicación, el liderazgo y la negociación, pero desconoce los procesos técnicos de la industria. A los seis meses, ninguno logra resultados satisfactorios. ¿Qué explica mejor el fracaso de ambos?",
+        options: [
+            "Que las habilidades técnicas son siempre más determinantes que las sociales en empresas de manufactura.",
+            "Que las habilidades sociales son suficientes para liderar cualquier área, independientemente del sector.",
+            "Que las habilidades sociales y técnicas son interdependientes: la ausencia de una categoría limita el desempeño efectivo aunque la otra esté desarrollada.",
+            "Que ambos gerentes necesitan principalmente formación digital para adaptarse al entorno actual."
+        ],
+        correct: 2,
+        feedbackCorrect: "✓ ¡Excelente análisis! El caso ilustra con precisión la interdependencia de las categorías de habilidades. El Gerente A tiene conocimiento técnico pero no puede traducirlo en resultados porque no logra alinear a su equipo ni comunicar decisiones. El Gerente B inspira y moviliza personas, pero sin dominio técnico toma decisiones desinformadas. Ninguna categoría suple a la otra: un profesional efectivo necesita las tres — técnicas, sociales y digitales — operando de forma integrada.",
+        feedbackIncorrect: "✗ El fracaso de ambos gerentes no se explica por una jerarquía entre categorías, sino por su ausencia parcial. Las habilidades técnicas y sociales son interdependientes: tener una sin la otra genera puntos ciegos que comprometen el desempeño. El Gerente A no puede ejecutar bien sin comunicación y colaboración; el Gerente B no puede decidir bien sin conocimiento técnico del área. La formación digital tampoco resuelve estas brechas de fondo."
+    },
+    {
+        id: 3,
+        category: "Situación concreta",
+        text: "Sandra, administradora de un restaurante con 18 empleados, detecta que en el último mes hubo 3 conflictos entre el personal de cocina y el de sala, las quejas de clientes subieron un 15% y dos meseros solicitaron su renuncia. Sandra tiene pleno dominio técnico de los procesos del restaurante y maneja bien las herramientas digitales de gestión. ¿Qué brecha explica mejor los problemas que enfrenta y qué habilidades debería priorizar?",
+        options: [
+            "Una brecha en habilidades digitales: Sandra debería implementar un sistema de reservas online para reducir la presión del equipo.",
+            "Una brecha en habilidades técnicas: Sandra debería revisar los protocolos de atención al cliente y los estándares de calidad.",
+            "Una brecha en habilidades sociales: Sandra debería fortalecer su liderazgo de equipo, inteligencia emocional y capacidad de resolución de conflictos para restablecer el clima laboral.",
+            "Una brecha en gestión del tiempo: Sandra debería reorganizar los turnos para evitar la sobrecarga del personal."
+        ],
+        correct: 2,
+        feedbackCorrect: "✓ ¡Muy buen diagnóstico! Los síntomas descritos — conflictos interpersonales, aumento de quejas y renuncias — apuntan a una brecha en habilidades sociales, no técnicas ni digitales. Sandra ya domina los procesos y las herramientas; lo que está fallando es la gestión de las relaciones dentro del equipo. El liderazgo efectivo, la inteligencia emocional para detectar tensiones a tiempo y la resolución de conflictos son las habilidades que necesita fortalecer para revertir el deterioro del clima laboral antes de que escale.",
+        feedbackIncorrect: "✗ Los datos del caso — conflictos entre áreas, más quejas de clientes y renuncias — no señalan fallas técnicas ni digitales. Sandra ya tiene esas habilidades cubiertas. La raíz del problema está en las relaciones humanas dentro del equipo, que es el dominio de las habilidades sociales: liderazgo, inteligencia emocional y resolución de conflictos. Cambiar sistemas o reorganizar turnos son medidas operativas que no abordan la causa de fondo."
+    },
+    {
+        id: 4,
+        category: "Situación concreta",
+        text: "En una reunión de planificación estratégica, el director de RR.HH. propone que la empresa invierta el próximo año solo en capacitación técnica, argumentando que 'las habilidades blandas no se pueden medir ni enseñar'. Un consultor externo discrepa. ¿Cuál es el argumento más sólido que el consultor puede usar para refutar esa posición?",
+        options: [
+            "Que las habilidades sociales son más fáciles de desarrollar que las técnicas, por lo que requieren menos inversión.",
+            "Que las habilidades sociales sí son aprendidas, medibles en niveles de dominio y tienen aplicación práctica directa, por lo que pueden ser objeto de formación sistemática igual que las técnicas.",
+            "Que en el contexto actual, la inteligencia artificial ya reemplaza las habilidades técnicas, por lo que solo vale la pena invertir en las sociales.",
+            "Que la medición de habilidades sociales corresponde al área de psicología clínica y no a RR.HH."
+        ],
+        correct: 1,
+        feedbackCorrect: "✓ ¡Correcto! El argumento del director parte de una premisa falsa: que las habilidades sociales son innatas e inconmensurables. En realidad, comparten con las técnicas sus características esenciales: son aprendidas (no innatas), pueden medirse en niveles de dominio (desde básico hasta experto), tienen aplicación práctica concreta en el trabajo y se desarrollan con formación y práctica sistemática. Comunicación, liderazgo y resolución de conflictos son tan enseñables como el análisis financiero o la gestión de proyectos.",
+        feedbackIncorrect: "✗ El error del director es asumir que 'no se pueden medir ni enseñar', lo que contradice la definición misma de habilidad. Las habilidades sociales comparten con las técnicas sus atributos clave: son aprendidas, medibles en niveles de dominio y tienen aplicación práctica concreta. Eso las hace perfectamente susceptibles de formación sistemática. El argumento más sólido es precisamente ese: refutar la premisa del director con la definición de habilidad aplicada a ambas categorías."
+    },
+    {
+        id: 5,
+        category: "Situación concreta",
+        text: "Un analista recibe un reporte de ventas del último trimestre y nota que los datos muestran una caída del 23% en un producto estrella. Su jefa le pide que prepare una presentación con conclusiones y recomendaciones para el directorio. ¿Qué combinación de habilidades necesita este analista para responder bien a este encargo?",
+        options: [
+            "Solo habilidades sociales: comunicación y presentación ante el directorio.",
+            "Solo habilidades técnicas: análisis financiero y manejo de hojas de cálculo.",
+            "Habilidades técnicas (análisis de datos, manejo de hojas de cálculo) + digitales (suite ofimática, dashboards) + sociales (comunicación efectiva para presentar al directorio).",
+            "Habilidades digitales exclusivamente: búsqueda de información online y uso de software de presentaciones."
+        ],
+        correct: 2,
+        feedbackCorrect: "✓ ¡Excelente! Este caso ilustra perfectamente la interdependencia de las tres categorías. El analista necesita habilidades técnicas para leer e interpretar los datos y extraer conclusiones válidas; habilidades digitales para construir dashboards claros y usar herramientas de presentación; y habilidades sociales para comunicar hallazgos con claridad y credibilidad ante el directorio. Ninguna categoría sola alcanza: las tres trabajan juntas para que el encargo sea exitoso.",
+        feedbackIncorrect: "✗ Este encargo no puede resolverse con una sola categoría de habilidades. Requiere las tres: técnicas (analizar la caída del 23%, interpretar tendencias, manejar datos), digitales (construir el reporte en Excel o en un dashboard, elaborar la presentación) y sociales (comunicar con claridad y adaptar el mensaje al directorio). Aislar una sola categoría produce un trabajo incompleto o ineficaz."
+    }
+];
+
+// ─── ESTADO ───────────────────────────────────────────────────────────────────
+let currentQuestion = 0;
+let score           = 0;
+let answered        = false;
+let userAnswers     = new Array(questions.length).fill(null);
+let userScores      = new Array(questions.length).fill(0);
+
+// ─── CONFETTI ─────────────────────────────────────────────────────────────────
+function launchConfetti() {
+    const container = document.getElementById('confetti-container');
+    const colors = ['#4f46e5','#7c3aed','#06b6d4','#10b981','#f59e0b','#ec4899'];
+    for (let i = 0; i < 55; i++) {
+        const c = document.createElement('div');
+        c.classList.add('confetti');
+        c.style.left              = Math.random() * 100 + '%';
+        c.style.background        = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDelay    = Math.random() * 0.4 + 's';
+        c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        c.style.borderRadius      = Math.random() > 0.5 ? '50%' : '2px';
+        container.appendChild(c);
+        setTimeout(() => c.remove(), 3200);
+    }
+}
+
+// ─── PROGRESO ─────────────────────────────────────────────────────────────────
+function updateProgress() {
+    const pct = (currentQuestion / questions.length) * 100;
+    document.getElementById('progress-bar').style.width    = pct + '%';
+    document.getElementById('question-counter').textContent = `Pregunta ${currentQuestion + 1} de ${questions.length}`;
+    document.getElementById('score-display').textContent    = `🏆 ${score}`;
+}
+
+// ─── RENDER PREGUNTA ──────────────────────────────────────────────────────────
+function renderQuestion() {
+    const q = questions[currentQuestion];
+    const letters = ['A','B','C','D'];
+    updateProgress();
+
+    let optionsHTML = q.options.map((opt, i) => `
+        <button class="option-btn" onclick="showFeedback(${i})" id="opt-${i}">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${opt}</span>
+        </button>
+    `).join('');
+
+    document.getElementById('quiz-container').innerHTML = `
+        <div style="animation: slideIn 0.3s ease;">
+            <span class="category-badge">${q.category}</span>
+            <p class="question-text">${q.text}</p>
+            <div class="options-list">${optionsHTML}</div>
+            <div class="feedback-box" id="feedback-box"></div>
+            <div class="correct-answer-display" id="correct-answer-display"></div>
+        </div>
+    `;
+
+    // Restaurar respuesta previa si existe
+    if (userAnswers[currentQuestion] !== null) {
+        showFeedback(userAnswers[currentQuestion], true);
+    }
+
+    document.getElementById('next-btn').classList.toggle(
+        'hidden', userAnswers[currentQuestion] === null
+    );
+}
+
+// ─── FEEDBACK ─────────────────────────────────────────────────────────────────
+function showFeedback(selectedIndex, isRerender = false) {
+    if (answered && !isRerender) return;
+
+    const q       = questions[currentQuestion];
+    const isRight = selectedIndex === q.correct;
+    const letters = ['A','B','C','D'];
+
+    // Guardar respuesta
+    userAnswers[currentQuestion] = selectedIndex;
+
+    // Sumar punto solo si no es re-render y aún no había respuesta
+    if (!isRerender && userScores[currentQuestion] === 0 && isRight) {
+        score++;
+        userScores[currentQuestion] = 1;
+        launchConfetti();
+    }
+
+    answered = !isRerender;
+
+    // Deshabilitar botones
+    document.querySelectorAll('.option-btn').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === selectedIndex) {
+            btn.classList.add(isRight ? 'correct' : 'incorrect');
+        }
+        if (!isRight && i === q.correct) {
+            btn.classList.add('reveal-correct');
+        }
+    });
+
+    // Feedback
+    const fb = document.getElementById('feedback-box');
+    fb.className = `feedback-box ${isRight ? 'correct' : 'incorrect'}`;
+    fb.style.display = 'block';
+    fb.innerHTML = isRight ? q.feedbackCorrect : q.feedbackIncorrect;
+
+    // Display respuesta correcta si falló
+    if (!isRight) {
+        const cad = document.getElementById('correct-answer-display');
+        cad.style.display = 'block';
+        cad.innerHTML = `✅ Respuesta correcta: <strong>${letters[q.correct]}. ${q.options[q.correct]}</strong>`;
+    }
+
+    // Mostrar botón siguiente
+    document.getElementById('next-btn').classList.remove('hidden');
+
+    // Actualizar puntaje visual
+    document.getElementById('score-display').textContent = `🏆 ${score}`;
+    answered = true;
+}
+
+// ─── RESULTADOS ───────────────────────────────────────────────────────────────
+function showResults() {
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('next-btn').classList.add('hidden');
+
+    const total = questions.length;
+    const pct   = Math.round((score / total) * 100);
+
+    // Niveles de desempeño
+    let icon, msg, levelClass, levelText;
+    if (pct === 100) {
+        icon = '🏆'; levelText = 'Dominio excepcional'; levelClass = 'level-exceptional';
+        msg = `¡Perfecto! Demostraste un dominio completo de los conceptos de habilidades en entornos VUCA. Estás muy bien preparado/a para profundizar en el análisis organizacional.`;
+        launchConfetti();
+        setTimeout(launchConfetti, 700);
+    } else if (pct >= 80) {
+        icon = '🎯'; levelText = 'Muy buen desempeño'; levelClass = 'level-good';
+        msg = `¡Excelente base! Manejas bien la mayoría de conceptos. Revisa los ítems donde tuviste dificultad para afianzar tu comprensión antes de avanzar.`;
+    } else if (pct >= 60) {
+        icon = '📚'; levelText = 'En desarrollo'; levelClass = 'level-regular';
+        msg = `Vas por buen camino. Algunos conceptos clave requieren refuerzo. Revisa el material sobre VUCA y las tres categorías de habilidades antes de continuar.`;
+    } else {
+        icon = '💪'; levelText = 'Momento de reforzar'; levelClass = 'level-start';
+        msg = `Este quiz es una oportunidad de identificar qué necesitas reforzar. Revisa el contenido de habilidades sociales, técnicas y digitales, y vuelve a intentarlo.`;
+    }
+
+    document.getElementById('results-icon').textContent    = icon;
+    document.getElementById('final-score').textContent     = `${score}/${total}`;
+    document.getElementById('result-message').textContent  = msg;
+    document.getElementById('level-badge').textContent     = levelText;
+    document.getElementById('level-badge').className       = `level-badge ${levelClass}`;
+
+    // Barra de progreso al 100%
+    document.getElementById('progress-bar').style.width    = '100%';
+    document.getElementById('question-counter').textContent = `Completado`;
+    document.getElementById('score-display').textContent   = `🏆 ${score}`;
+
+    // Revisión de respuestas
+    const reviewHTML = questions.map((q, i) => {
+        const ok = userScores[i] === 1;
+        return `
+            <div class="review-item">
+                <div class="review-dot ${ok ? 'dot-correct' : 'dot-incorrect'}">${ok ? '✓' : '✗'}</div>
+                <span><strong>P${i+1}:</strong> ${q.text.substring(0, 72)}…</span>
+            </div>
+        `;
+    }).join('');
+
+    document.getElementById('answers-review').innerHTML = `
+        <h3>Resumen de respuestas</h3>
+        ${reviewHTML}
+    `;
+
+    document.getElementById('results-container').style.display = 'block';
+}
+
+// ─── RESET ────────────────────────────────────────────────────────────────────
+function resetQuiz() {
+    currentQuestion = 0;
+    score           = 0;
+    answered        = false;
+    userAnswers     = new Array(questions.length).fill(null);
+    userScores      = new Array(questions.length).fill(0);
+
+    document.getElementById('results-container').style.display = 'none';
+    document.getElementById('quiz-container').style.display    = 'block';
+    document.getElementById('next-btn').classList.add('hidden');
+    document.getElementById('progress-bar').style.width        = '0%';
+
+    renderQuestion();
+}
+
+// ─── BOTÓN SIGUIENTE ──────────────────────────────────────────────────────────
+document.getElementById('next-btn').addEventListener('click', () => {
+    currentQuestion++;
+    answered = false;
+    if (currentQuestion < questions.length) {
+        renderQuestion();
+        document.getElementById('next-btn').classList.add('hidden');
+    } else {
+        showResults();
+    }
+});
+
+// ─── INICIO ───────────────────────────────────────────────────────────────────
+resetQuiz();
+</script>
+
+</body>
+</html>
